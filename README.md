@@ -7,6 +7,13 @@
 [![slack](http://slack.pact.io/badge.svg)][pact-slack]
 [![Twitter](https://img.shields.io/badge/twitter-@pact__up-blue.svg?style=flat)][pact-twitter]
 
+> [!CAUTION]
+> **`PactSwift` has moved to [pact-foundation/pact-swift](https://github.com/pact-foundation/pact-swift) and this repository will be archived.**
+>
+> Over the years this repository's git history has grown to gigabytes, making it slow to clone and to resolve as a Swift package. The project continues in a new repository with a clean history and without the legacy cruft, so it stays small and fast.
+>
+> Once archived, this repository will be read-only and will receive no further updates or fixes. Existing releases will remain available, but please update your package URL to `https://github.com/pact-foundation/pact-swift.git` and raise any new issues and pull requests [there](https://github.com/pact-foundation/pact-swift/issues). The new repository starts at `v2.0.0`, a major version, so expect breaking changes when you migrate.
+
 <p align="center">
   <img src="Documentation/images/pact-swift.png" width="350" alt="PactSwift logo" />
 </p>
