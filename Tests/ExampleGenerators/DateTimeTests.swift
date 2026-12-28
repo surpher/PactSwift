@@ -14,7 +14,7 @@ class DateTimeTests: XCTestCase {
 
 	func testDateTimeExampleGenerator() throws {
 		let testDate = Date()
-		let testFormat = "YYYY-MM-DD HH:mm"
+		let testFormat = "yyyy-MM-dd HH:mm"
 		let sut = ExampleGenerator.DateTime(format: testFormat, use: testDate)
 
 		XCTAssertEqual(sut.generator, .dateTime)

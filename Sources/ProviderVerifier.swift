@@ -46,6 +46,8 @@ public final class ProviderVerifier {
 	internal init(verifier: ProviderVerifying, errorReporter: ErrorReportable? = nil) {
 		self.verifier = verifier
 		self.errorReporter = errorReporter ?? ErrorReporter()
+
+		Logger.logRepositoryMovedWarning()
 	}
 
 	/// Executes provider verification test

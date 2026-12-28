@@ -20,6 +20,14 @@ import os.log
 
 enum Logger {
 
+	/// Logs a warning that `PactSwift` has moved to a new repository.
+	///
+	/// Logged once per process and regardless of the `PACT_ENABLE_LOGGING` environment variable.
+	///
+	static func logRepositoryMovedWarning() {
+		_ = repositoryMovedWarning
+	}
+
 	/// Logs Pact related messages.
 	///
 	/// Looks for environment variable `PACT_ENABLE_LOGGING = "all"`. Can be set in project's scheme. Uses `os_log` on Apple platforms.
@@ -52,6 +60,18 @@ enum Logger {
 // MARK: - Private
 
 private extension Logger {
+
+	/// Static properties are lazily initialized exactly once, so the warning is not repeated for every test.
+	static let repositoryMovedWarning: Void = os_log(
+		"%{public}s",
+		log: .default,
+		type: .default,
+		"""
+		⚠️ PactSwift has moved to https://github.com/pact-foundation/pact-swift. \
+		The surpher/PactSwift repository is being archived due to the size of its git history and will receive no further updates or fixes. \
+		Please update your package URL to https://github.com/pact-foundation/pact-swift.git
+		"""
+	)
 
 	static func print(message: String) {
 		debugPrint(message)

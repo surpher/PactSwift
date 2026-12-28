@@ -91,6 +91,8 @@ open class MockService {
 		self.transferProtocolScheme = scheme.bridge
 		self.pactsDirectory = directory
 		self.merge = merge
+
+		Logger.logRepositoryMovedWarning()
 	}
 
 	// MARK: - Interface

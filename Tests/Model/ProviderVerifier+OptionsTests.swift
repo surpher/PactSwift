@@ -289,13 +289,32 @@ final class ProviderVerifierOptionsTests: XCTestCase {
 		XCTAssertTrue(testSubject.args.contains("--provider-version\nv1.2.3"))
 	}
 
+	func testArgsBrokerIncludeWIPPactsUsesCalendarYearAtYearEnd() throws {
+		// 31 Dec 2024 falls into the first week of 2025
+		let yearEnd = try XCTUnwrap(Calendar(identifier: .gregorian).date(from: DateComponents(year: 2024, month: 12, day: 31, hour: 12)))
+
+		let testBroker = PactBroker(
+			url: URL(string: "https://broker.url")!,
+			auth: .auth(.init(username: "test-user", password: "test-pass")),
+			providerName: "API Provider Name",
+			includeWIP: WIPPacts(since: yearEnd, providerVersion: "v1.2.3")
+		)
+
+		let testSubject = ProviderVerifier.Options(
+			provider: .init(port: 1234),
+			pactsSource: .broker(testBroker)
+		)
+
+		XCTAssertTrue(testSubject.args.contains("--include-wip-pacts-since\n2024-12-31"))
+	}
+
 }
 
 private extension ProviderVerifierOptionsTests {
 
 	func isoDate(_ date: Date) -> String {
 		let formatter = DateFormatter()
-		formatter.dateFormat = "YYYY-MM-dd"
+		formatter.dateFormat = "yyyy-MM-dd"
 		return formatter.string(from: date)
 	}
 
