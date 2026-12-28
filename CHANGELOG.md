@@ -1,3 +1,7 @@
+# 1.2.2 - v1.2.2
+* cc66915 - chore: Add Logger warning stating repo moved to pact-swift (surpher)
+* e0906f8 - chore: Add caution comment stating code moved to pact-swift (surpher)
+* f9bce99 - tech: Update GitHub Actions run matrix (#132) (Marko Justinek)
 # 1.1.0 - v1.1.0
 * 8a30412 - Merge pull request #97 from huwr/huwr/sendable-done-function (Marko Justinek)
 * 34c8056 - Make the `done` function Sendable (Huw Rowlands)
